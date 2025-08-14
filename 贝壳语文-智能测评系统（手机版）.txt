@@ -1,0 +1,2736 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>贝壳语文2025 - 智能测评系统</title>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;700&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #3498db;
+            --secondary: #2c3e50;
+            --accent: #e74c3c;
+            --success: #2ecc71;
+            --warning: #f39c12;
+            --light: #ecf0f1;
+            --dark: #34495e;
+            --text: #2c3e50;
+            --border: #bdc3c7;
+            --card-bg: rgba(255, 255, 255, 0.9);
+            --shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+        
+        body {
+            font-family: 'Roboto', 'Noto Serif SC', sans-serif;
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4edf5 100%);
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            padding: 0;
+            position: relative;
+            overflow-x: hidden;
+            font-size: 14px;
+        }
+        
+        body::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 200px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+            z-index: -1;
+            border-bottom-left-radius: 30% 15%;
+            border-bottom-right-radius: 30% 15%;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            padding: 0 10px;
+        }
+        
+        header {
+            text-align: center;
+            padding: 20px 10px 15px;
+            color: white;
+            position: relative;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        
+        .logo-icon {
+            font-size: 2rem;
+            color: #FFD700;
+        }
+        
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            text-shadow: 0 1px 3px rgba(0,0,0,0.2);
+        }
+        
+        .subtitle {
+            font-size: 1rem;
+            font-weight: 300;
+            margin-bottom: 15px;
+            opacity: 0.9;
+        }
+        
+        .system-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 8px 0;
+            letter-spacing: 1px;
+        }
+        
+        .tabs {
+            display: flex;
+            flex-wrap: nowrap;
+            overflow-x: auto;
+            -webkit-overflow-scrolling: touch;
+            background: white;
+            border-radius: 10px;
+            box-shadow: var(--shadow);
+            margin-bottom: 15px;
+            padding: 5px;
+            scrollbar-width: none;
+        }
+        
+        .tabs::-webkit-scrollbar {
+            display: none;
+        }
+        
+        .tab {
+            flex: 0 0 auto;
+            padding: 12px 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-weight: 500;
+            font-size: 0.9rem;
+            position: relative;
+            white-space: nowrap;
+            min-width: 80px;
+        }
+        
+        .tab i {
+            display: block;
+            margin-bottom: 5px;
+            font-size: 1.2rem;
+        }
+        
+        .tab:hover {
+            background: var(--light);
+        }
+        
+        .tab.active {
+            background: var(--primary);
+            color: white;
+            border-radius: 8px;
+        }
+        
+        .content {
+            display: none;
+            background: var(--card-bg);
+            border-radius: 12px;
+            padding: 15px;
+            box-shadow: var(--shadow);
+            margin-bottom: 15px;
+            animation: fadeIn 0.3s ease;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .content.active {
+            display: block;
+        }
+        
+        h2 {
+            color: var(--secondary);
+            margin-bottom: 15px;
+            padding-bottom: 10px;
+            border-bottom: 1px solid var(--light);
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        h2 i {
+            color: var(--primary);
+            font-size: 1.1rem;
+        }
+        
+        .form-grid {
+            display: block;
+            margin-bottom: 15px;
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 500;
+            color: var(--dark);
+            font-size: 0.9rem;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 0.9rem;
+            font-family: inherit;
+            transition: border 0.3s ease;
+            background: white;
+        }
+        
+        input:focus, select:focus, textarea:focus {
+            border-color: var(--primary);
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        button {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            width: 100%;
+        }
+        
+        button:active {
+            transform: scale(0.98);
+        }
+        
+        .btn-primary {
+            background: var(--primary);
+        }
+        
+        .btn-secondary {
+            background: var(--secondary);
+        }
+        
+        .btn-success {
+            background: var(--success);
+        }
+        
+        .btn-warning {
+            background: var(--warning);
+        }
+        
+        .btn-danger {
+            background: var(--accent);
+        }
+        
+        .action-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .table-container {
+            overflow-x: auto;
+            border-radius: 10px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+            -webkit-overflow-scrolling: touch;
+            margin-bottom: 15px;
+        }
+        
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            min-width: 600px;
+        }
+        
+        th, td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+            font-size: 0.85rem;
+        }
+        
+        th {
+            background: var(--secondary);
+            color: white;
+            font-weight: 500;
+            position: sticky;
+            top: 0;
+        }
+        
+        tr:hover {
+            background-color: rgba(236, 240, 241, 0.5);
+        }
+        
+        .question-list {
+            counter-reset: question-counter;
+        }
+        
+        .question-item {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            position: relative;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .question-item::before {
+            counter-increment: question-counter;
+            content: counter(question-counter);
+            position: absolute;
+            left: -12px;
+            top: 15px;
+            background: var(--primary);
+            color: white;
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 0.8rem;
+        }
+        
+        .question-text {
+            font-weight: 500;
+            margin-bottom: 10px;
+            font-size: 1rem;
+        }
+        
+        .options {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+            margin-top: 10px;
+        }
+        
+        .option {
+            background: var(--light);
+            padding: 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            transition: all 0.2s ease;
+            position: relative;
+            font-size: 0.9rem;
+        }
+        
+        .option.selected {
+            background: var(--primary);
+            color: white;
+            font-weight: 500;
+        }
+        
+        .option.correct {
+            background: var(--success);
+            color: white;
+            font-weight: 500;
+        }
+        
+        .option.incorrect {
+            background: var(--accent);
+            color: white;
+            font-weight: 500;
+        }
+        
+        .result-card {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            margin: 15px 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .result-card::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 6px;
+            background: linear-gradient(90deg, var(--primary), var(--success));
+        }
+        
+        .score-circle {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            background: conic-gradient(var(--success) 0% 70%, var(--light) 70% 100%);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+            position: relative;
+        }
+        
+        .score-inner {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: white;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .score-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--secondary);
+        }
+        
+        .score-label {
+            font-size: 0.9rem;
+            color: var(--dark);
+        }
+        
+        .analysis-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 12px;
+            margin: 20px 0;
+        }
+        
+        .skill-card {
+            background: white;
+            border-radius: 10px;
+            padding: 15px;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.05);
+            border-top: 3px solid var(--primary);
+        }
+        
+        .skill-title {
+            font-weight: 600;
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            color: var(--secondary);
+            font-size: 1rem;
+        }
+        
+        .progress-bar {
+            height: 8px;
+            background: var(--light);
+            border-radius: 4px;
+            overflow: hidden;
+            margin: 8px 0;
+        }
+        
+        .progress {
+            height: 100%;
+            background: var(--success);
+            border-radius: 4px;
+        }
+        
+        .recommendation {
+            background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 20px 0;
+            border-left: 3px solid var(--primary);
+        }
+        
+        .recommendation h3 {
+            margin-bottom: 10px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.1rem;
+        }
+        
+        .recommendation ul {
+            padding-left: 20px;
+        }
+        
+        .recommendation li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            text-align: center;
+            padding: 20px 0;
+            color: var(--dark);
+            font-size: 0.8rem;
+            border-top: 1px solid var(--border);
+            margin-top: 20px;
+        }
+        
+        .notification {
+            position: fixed;
+            top: 10px;
+            right: 10px;
+            left: 10px;
+            padding: 12px 16px;
+            border-radius: 8px;
+            color: white;
+            font-weight: 500;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            z-index: 1000;
+            transform: translateY(-100px);
+            transition: transform 0.3s ease;
+            text-align: center;
+        }
+        
+        .notification.show {
+            transform: translateY(0);
+        }
+        
+        .notification.success {
+            background: var(--success);
+        }
+        
+        .notification.error {
+            background: var(--accent);
+        }
+        
+        .notification.info {
+            background: var(--primary);
+        }
+        
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            justify-content: center;
+            align-items: flex-start;
+            padding-top: 20px;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 20px;
+            width: 95%;
+            max-width: 500px;
+            max-height: 90vh;
+            overflow-y: auto;
+            position: relative;
+            margin-bottom: 20px;
+        }
+        
+        .close-modal {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: var(--dark);
+            width: 30px;
+            height: 30px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-title {
+            margin-bottom: 15px;
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 1.3rem;
+        }
+        
+        .report-content {
+            line-height: 1.6;
+            font-size: 0.9rem;
+        }
+        
+        .report-content h3 {
+            margin: 15px 0 8px;
+            color: var(--secondary);
+            border-bottom: 1px solid var(--light);
+            padding-bottom: 5px;
+            font-size: 1.1rem;
+        }
+        
+        .filter-form {
+            background: var(--light);
+            padding: 15px;
+            border-radius: 10px;
+            margin-bottom: 15px;
+            display: none;
+            flex-direction: column;
+            gap: 10px;
+        }
+        
+        .filter-group {
+            width: 100%;
+        }
+        
+        .filter-btn {
+            padding: 10px 15px;
+            background: var(--secondary);
+        }
+        
+        .login-bar {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            color: white;
+            font-size: 0.9rem;
+        }
+        
+        .login-btn {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            padding: 6px 12px;
+            border-radius: 15px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.8rem;
+        }
+        
+        .login-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .user-info i {
+            background: rgba(255, 255, 255, 0.2);
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+        }
+        
+        .login-form {
+            background: white;
+            padding: 20px;
+            border-radius: 12px;
+            box-shadow: var(--shadow);
+            width: 100%;
+            max-width: 400px;
+            margin: 30px auto;
+        }
+        
+        .login-form h2 {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .login-form .form-group {
+            margin-bottom: 15px;
+        }
+        
+        .login-btn-container {
+            text-align: center;
+            margin-top: 15px;
+        }
+        
+        .incorrect-questions-container {
+            background: white;
+            border-radius: 12px;
+            padding: 15px;
+            margin: 15px 0;
+            box-shadow: var(--shadow);
+        }
+        
+        .switch-tab {
+            text-align: center;
+            margin-top: 10px;
+            color: var(--primary);
+            cursor: pointer;
+            font-size: 0.9rem;
+        }
+        
+        .user-role-tabs {
+            display: flex;
+            gap: 8px;
+            margin-bottom: 15px;
+        }
+        
+        .user-role-tab {
+            flex: 1;
+            padding: 10px;
+            text-align: center;
+            background: var(--light);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s;
+            font-size: 0.9rem;
+        }
+        
+        .user-role-tab.active {
+            background: var(--primary);
+            color: white;
+        }
+
+        .passage-container {
+            background: #f9f9f9;
+            border-radius: 8px;
+            padding: 12px;
+            margin-bottom: 12px;
+            border-left: 2px solid var(--primary);
+            font-size: 0.9rem;
+        }
+        
+        .exam-mode-selector {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+            overflow-x: auto;
+            padding-bottom: 5px;
+            -webkit-overflow-scrolling: touch;
+        }
+        
+        .exam-mode-selector button {
+            flex: 0 0 auto;
+            white-space: nowrap;
+            width: auto;
+            padding: 10px 15px;
+        }
+        
+        .active-mode {
+            background: var(--primary);
+            color: white;
+        }
+        
+        /* 底部导航菜单 */
+        .mobile-nav {
+            display: none;
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: white;
+            box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+            z-index: 100;
+            padding: 8px 0;
+        }
+        
+        .mobile-nav-items {
+            display: flex;
+            justify-content: space-around;
+        }
+        
+        .mobile-nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.7rem;
+            color: var(--dark);
+            text-decoration: none;
+            padding: 5px;
+        }
+        
+        .mobile-nav-item i {
+            font-size: 1.2rem;
+            margin-bottom: 3px;
+        }
+        
+        .mobile-nav-item.active {
+            color: var(--primary);
+        }
+        
+        /* 移动端优化 */
+        @media (max-width: 480px) {
+            .logo-text {
+                font-size: 1.5rem;
+            }
+            
+            .system-title {
+                font-size: 1.3rem;
+            }
+            
+            .tab {
+                padding: 10px 12px;
+                font-size: 0.8rem;
+                min-width: 70px;
+            }
+            
+            .tab i {
+                font-size: 1rem;
+                margin-bottom: 3px;
+            }
+            
+            .modal-content {
+                padding: 15px;
+            }
+            
+            .score-circle {
+                width: 120px;
+                height: 120px;
+            }
+            
+            .score-inner {
+                width: 80px;
+                height: 80px;
+            }
+            
+            .score-value {
+                font-size: 1.8rem;
+            }
+            
+            .mobile-nav {
+                display: block;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo">
+                <i class="fas fa-gem logo-icon"></i>
+                <div class="logo-text">贝壳语文</div>
+            </div>
+            <div class="subtitle">基于人工智能的语文能力测评与提升系统</div>
+            <h1 class="system-title">贝壳语文2025智能测评系统</h1>
+            
+            <div class="login-bar" id="login-bar">
+                <!-- 登录状态将动态显示 -->
+            </div>
+        </header>
+        
+        <div class="tabs">
+            <div class="tab active" data-target="exam">
+                <i class="fas fa-file-alt"></i> 能力测评
+            </div>
+            <div class="tab" data-target="result">
+                <i class="fas fa-chart-line"></i> 测评分析
+            </div>
+            <div class="tab" data-target="student-info" data-role="admin">
+                <i class="fas fa-user-graduate"></i> 学生管理
+            </div>
+            <div class="tab" data-target="question-bank" data-role="admin">
+                <i class="fas fa-database"></i> 题库管理
+            </div>
+            <div class="tab" data-target="admin" data-role="admin">
+                <i class="fas fa-cog"></i> 系统管理
+            </div>
+        </div>
+        
+        <!-- 学生信息管理（仅管理员可见） -->
+        <div id="student-info" class="content">
+            <h2><i class="fas fa-user-graduate"></i> 学生信息管理</h2>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>姓名</th>
+                            <th>联系电话</th>
+                            <th>性别</th>
+                            <th>年级</th>
+                            <th>学校</th>
+                            <th>测评次数</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="student-list">
+                        <!-- 学生数据将动态加载 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- 能力测评 -->
+        <div id="exam" class="content active">
+            <h2><i class="fas fa-file-alt"></i> 语文能力测评</h2>
+            <p style="margin-bottom: 15px; background: #e3f2fd; padding: 12px; border-radius: 8px; font-size: 0.9rem;">
+                本次测评包含20道题目，涵盖语文基础知识、阅读理解与写作能力，总分100分。请认真作答。
+            </p>
+            
+            <div class="exam-mode-selector" id="exam-mode-selector">
+                <button id="full-exam" class="btn-primary active-mode">完整测评</button>
+                <button id="wrong-questions" class="btn-secondary">错题重做</button>
+            </div>
+            
+            <div class="question-list" id="question-container">
+                <!-- 题目将通过JavaScript动态生成 -->
+            </div>
+            
+            <div class="action-buttons">
+                <button id="submit-exam" class="btn-success">
+                    <i class="fas fa-paper-plane"></i> 提交测评
+                </button>
+            </div>
+        </div>
+        
+        <!-- 测评分析 -->
+        <div id="result" class="content">
+            <h2><i class="fas fa-chart-line"></i> 测评结果分析</h2>
+            
+            <div class="result-card" id="result-card">
+                <!-- 结果将动态加载 -->
+            </div>
+            
+            <h3><i class="fas fa-chart-pie"></i> 能力维度分析</h3>
+            <div class="analysis-grid" id="skill-analysis">
+                <!-- 技能分析将动态加载 -->
+            </div>
+            
+            <div class="recommendation" id="recommendations">
+                <!-- 建议将动态加载 -->
+            </div>
+            
+            <div class="incorrect-questions-container" id="incorrect-questions">
+                <h3><i class="fas fa-exclamation-triangle"></i> 错题分析</h3>
+                <div id="wrong-questions-container">
+                    <!-- 错题将动态加载 -->
+                </div>
+            </div>
+            
+            <div class="action-buttons">
+                <button id="download-report" class="btn-secondary">
+                    <i class="fas fa-download"></i> 下载详细报告
+                </button>
+                <button id="generate-plan">
+                    <i class="fas fa-calendar-check"></i> 生成学习计划
+                </button>
+                <button id="redo-wrong" class="btn-warning">
+                    <i class="fas fa-redo"></i> 错题重做
+                </button>
+            </div>
+        </div>
+        
+        <!-- 题库管理（仅管理员可见） -->
+        <div id="question-bank" class="content">
+            <h2><i class="fas fa-database"></i> 题库管理系统</h2>
+            
+            <div class="action-buttons" style="margin-bottom: 15px;">
+                <button id="add-question" class="btn-success">
+                    <i class="fas fa-plus-circle"></i> 添加新题目
+                </button>
+                <button id="import-questions" class="btn-secondary">
+                    <i class="fas fa-file-import"></i> Excel导入题目
+                </button>
+                <button id="filter-questions" class="btn-warning">
+                    <i class="fas fa-filter"></i> 筛选题目
+                </button>
+            </div>
+            
+            <!-- 筛选表单 -->
+            <div class="filter-form" id="filter-form">
+                <div class="filter-group">
+                    <label for="filter-grade">年级</label>
+                    <select id="filter-grade">
+                        <option value="">所有年级</option>
+                        <option value="7">七年级</option>
+                        <option value="8">八年级</option>
+                        <option value="9">九年级</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="filter-type">题型</label>
+                    <select id="filter-type">
+                        <option value="">所有题型</option>
+                        <option value="字音辨析">字音辨析</option>
+                        <option value="字形判断">字形判断</option>
+                        <option value="成语运用">成语运用</option>
+                        <option value="病句修改">病句修改</option>
+                        <option value="衔接排序">衔接排序</option>
+                        <option value="对联">对联</option>
+                        <option value="综合性学习">综合性学习</option>
+                        <option value="古诗鉴赏">古诗鉴赏</option>
+                        <option value="文言文阅读">文言文阅读</option>
+                        <option value="实用文本">实用文本</option>
+                        <option value="文学文本">文学文本</option>
+                        <option value="写作能力">写作能力</option>
+                    </select>
+                </div>
+                
+                <div class="filter-group">
+                    <label for="filter-difficulty">难度</label>
+                    <select id="filter-difficulty">
+                        <option value="">所有难度</option>
+                        <option value="简单">简单</option>
+                        <option value="中等">中等</option>
+                        <option value="较难">较难</option>
+                        <option value="困难">困难</option>
+                    </select>
+                </div>
+                
+                <button class="btn-secondary filter-btn" id="apply-filter">
+                    <i class="fas fa-check"></i> 应用筛选
+                </button>
+                <button class="btn-warning filter-btn" id="clear-filter">
+                    <i class="fas fa-times"></i> 清除筛选
+                </button>
+            </div>
+            
+            <div class="table-container">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>年级</th>
+                            <th>题型</th>
+                            <th>题目内容</th>
+                            <th>难度</th>
+                            <th>分值</th>
+                            <th>正确答案</th>
+                            <th>操作</th>
+                        </tr>
+                    </thead>
+                    <tbody id="question-table">
+                        <!-- 题库数据将动态加载 -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+        
+        <!-- 系统管理（仅管理员可见） -->
+        <div id="admin" class="content">
+            <div id="admin-login-container">
+                <!-- 登录表单将动态显示 -->
+            </div>
+            
+            <div id="admin-content" style="display: none;">
+                <h2><i class="fas fa-cog"></i> 系统管理设置</h2>
+                
+                <div class="form-grid">
+                    <div>
+                        <div class="form-group">
+                            <label for="admin-user">管理员账号</label>
+                            <input type="text" id="admin-user" placeholder="请输入管理员账号" value="admin" disabled>
+                        </div>
+                        <div class="form-group">
+                            <label for="admin-settings-password">管理员密码</label>
+                            <input type="password" id="admin-settings-password" placeholder="请输入密码" value="Hh#751130">
+                        </div>
+                    </div>
+                    
+                    <div>
+                        <div class="form-group">
+                            <label for="system-name">系统名称</label>
+                            <input type="text" id="system-name" value="贝壳语文2025智能测评系统">
+                        </div>
+                        <div class="form-group">
+                            <label for="max-students">最大学生数</label>
+                            <input type="number" id="max-students" value="500">
+                        </div>
+                    </div>
+                </div>
+                
+                <h3><i class="fas fa-sync-alt"></i> 数据管理</h3>
+                <div class="action-buttons">
+                    <button id="backup-data" class="btn-success">
+                        <i class="fas fa-database"></i> 备份数据
+                    </button>
+                    <button id="import-data" class="btn-secondary">
+                        <i class="fas fa-file-import"></i> 导入数据
+                    </button>
+                    <button id="reset-system" class="btn-warning">
+                        <i class="fas fa-redo"></i> 重置系统
+                    </button>
+                </div>
+                
+                <h3 style="margin-top: 20px;"><i class="fas fa-chart-bar"></i> 系统统计</h3>
+                <div class="analysis-grid" id="system-stats">
+                    <!-- 系统统计将动态加载 -->
+                </div>
+            </div>
+        </div>
+        
+        <footer>
+            <p>贝壳语文2025智能测评系统 &copy; 2025 版权所有</p>
+            <p>基于人工智能的语文能力评估与提升平台</p>
+        </footer>
+    </div>
+    
+    <!-- 登录注册模态框 -->
+    <div class="modal" id="login-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title"><i class="fas fa-user-circle"></i> 用户登录</h2>
+            
+            <div class="user-role-tabs">
+                <div class="user-role-tab active" data-role="student">学生登录</div>
+                <div class="user-role-tab" data-role="admin">管理员登录</div>
+            </div>
+            
+            <div id="student-login-form">
+                <div class="form-group">
+                    <label for="student-phone">联系电话</label>
+                    <input type="tel" id="student-phone" placeholder="请输入联系电话" inputmode="tel">
+                </div>
+                <div class="form-group">
+                    <label for="student-password">密码</label>
+                    <input type="password" id="student-password" placeholder="请输入密码">
+                </div>
+                <div class="action-buttons">
+                    <button id="student-login" class="btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> 登录
+                    </button>
+                </div>
+                <div class="switch-tab" id="show-register">
+                    没有账号？立即注册
+                </div>
+            </div>
+            
+            <div id="admin-login-form" style="display: none;">
+                <div class="form-group">
+                    <label for="admin-username">管理员账号</label>
+                    <input type="text" id="admin-username" placeholder="请输入管理员账号" value="admin">
+                </div>
+                <div class="form-group">
+                    <label for="admin-password">管理员密码</label>
+                    <input type="password" id="admin-password" placeholder="请输入密码" value="Hh#751130">
+                </div>
+                <div class="action-buttons">
+                    <button id="admin-login" class="btn-primary">
+                        <i class="fas fa-sign-in-alt"></i> 登录
+                    </button>
+                </div>
+            </div>
+            
+            <div id="register-form" style="display: none;">
+                <div class="form-group">
+                    <label for="register-name">姓名</label>
+                    <input type="text" id="register-name" placeholder="请输入真实姓名">
+                </div>
+                <div class="form-group">
+                    <label for="register-phone">联系电话</label>
+                    <input type="tel" id="register-phone" placeholder="请输入联系电话" inputmode="tel">
+                </div>
+                <div class="form-group">
+                    <label for="register-password">密码</label>
+                    <input type="password" id="register-password" placeholder="设置密码（至少6位）">
+                </div>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="register-grade">年级</label>
+                        <select id="register-grade">
+                            <option value="">请选择年级</option>
+                            <option value="7">七年级</option>
+                            <option value="8">八年级</option>
+                            <option value="9">九年级</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="register-gender">性别</label>
+                        <select id="register-gender">
+                            <option value="">请选择性别</option>
+                            <option value="male">男</option>
+                            <option value="female">女</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="register-school">学校</label>
+                    <input type="text" id="register-school" placeholder="请输入学校名称">
+                </div>
+                <div class="action-buttons">
+                    <button id="register-submit" class="btn-success">
+                        <i class="fas fa-user-plus"></i> 注册
+                    </button>
+                </div>
+                <div class="switch-tab" id="show-login">
+                    已有账号？立即登录
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- 模态框 -->
+    <div class="modal" id="report-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title"><i class="fas fa-file-pdf"></i> 测评详细报告</h2>
+            <div class="report-content" id="report-content">
+                <!-- 报告内容将通过JavaScript动态生成 -->
+            </div>
+            <div class="action-buttons" style="margin-top: 15px;">
+                <button id="print-report" class="btn-secondary">
+                    <i class="fas fa-print"></i> 打印报告
+                </button>
+                <button id="save-pdf" class="btn-success">
+                    <i class="fas fa-download"></i> 保存为PDF
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="plan-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title"><i class="fas fa-calendar-alt"></i> 个性化学习计划</h2>
+            <div class="report-content" id="plan-content">
+                <!-- 学习计划内容将通过JavaScript动态生成 -->
+            </div>
+            <div class="action-buttons" style="margin-top: 15px;">
+                <button id="print-plan" class="btn-secondary">
+                    <i class="fas fa-print"></i> 打印计划
+                </button>
+                <button id="export-plan" class="btn-success">
+                    <i class="fas fa-file-export"></i> 导出计划
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="question-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title"><i class="fas fa-plus-circle"></i> 添加/编辑题目</h2>
+            <input type="hidden" id="edit-question-id">
+            <div class="form-group">
+                <label for="question-grade">年级</label>
+                <select id="question-grade">
+                    <option value="7">七年级</option>
+                    <option value="8">八年级</option>
+                    <option value="9">九年级</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="question-type">题目类型</label>
+                <select id="question-type">
+                    <option value="字音辨析">字音辨析</option>
+                    <option value="字形判断">字形判断</option>
+                    <option value="成语运用">成语运用</option>
+                    <option value="病句修改">病句修改</option>
+                    <option value="衔接排序">衔接排序</option>
+                    <option value="对联">对联</option>
+                    <option value="综合性学习">综合性学习</option>
+                    <option value="古诗鉴赏">古诗鉴赏</option>
+                    <option value="文言文阅读">文言文阅读</option>
+                    <option value="实用文本">实用文本</option>
+                    <option value="文学文本">文学文本</option>
+                    <option value="写作能力">写作能力</option>
+                </select>
+            </div>
+            
+            <!-- 文章内容输入（仅古诗鉴赏等题型显示） -->
+            <div class="form-group" id="passage-group" style="display: none;">
+                <label for="question-passage">文章内容</label>
+                <textarea id="question-passage" rows="4" placeholder="请输入文章内容..."></textarea>
+            </div>
+            
+            <div class="form-group">
+                <label for="question-content">题目内容</label>
+                <textarea id="question-content" rows="4" placeholder="请输入题目内容..."></textarea>
+            </div>
+            
+            <!-- 选项输入 -->
+            <div id="options-container">
+                <div class="form-group option-group">
+                    <label>选项A</label>
+                    <input type="text" class="option-input" data-option="A" placeholder="请输入选项A内容">
+                </div>
+                <div class="form-group option-group">
+                    <label>选项B</label>
+                    <input type="text" class="option-input" data-option="B" placeholder="请输入选项B内容">
+                </div>
+                <div class="form-group option-group">
+                    <label>选项C</label>
+                    <input type="text" class="option-input" data-option="C" placeholder="请输入选项C内容">
+                </div>
+                <div class="form-group option-group">
+                    <label>选项D</label>
+                    <input type="text" class="option-input" data-option="D" placeholder="请输入选项D内容">
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="correct-answer">正确答案</label>
+                <input type="text" id="correct-answer" placeholder="请输入正确答案（如A、B、C等）">
+            </div>
+            <div class="form-grid">
+                <div class="form-group">
+                    <label for="question-difficulty">难度</label>
+                    <select id="question-difficulty">
+                        <option value="简单">简单</option>
+                        <option value="中等">中等</option>
+                        <option value="较难">较难</option>
+                        <option value="困难">困难</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="question-score">分值</label>
+                    <input type="number" id="question-score" value="5">
+                </div>
+            </div>
+            <div class="action-buttons" style="margin-top: 15px;">
+                <button id="save-question" class="btn-success">
+                    <i class="fas fa-save"></i> 保存题目
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="import-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title"><i class="fas fa-file-import"></i> Excel导入题目</h2>
+            <div class="form-group">
+                <label for="import-file">选择Excel文件</label>
+                <input type="file" id="import-file" accept=".xlsx, .xls">
+            </div>
+            <div class="form-group">
+                <label>Excel格式要求</label>
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; font-size: 0.85rem;">
+                    <p>1. 第一行: 年级,题型,题目内容,正确答案,难度,分值</p>
+                    <p>2. 年级: 7/8/9</p>
+                    <p>3. 难度: 简单/中等/较难/困难</p>
+                    <p>4. 题型: 字音辨析/字形判断/成语运用/病句修改/衔接排序/对联/综合性学习/古诗鉴赏/文言文阅读/实用文本/文学文本/写作能力</p>
+                </div>
+            </div>
+            <div class="action-buttons" style="margin-top: 15px;">
+                <button id="confirm-import" class="btn-success">
+                    <i class="fas fa-upload"></i> 确认导入
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="modal" id="system-import-modal">
+        <div class="modal-content">
+            <span class="close-modal">&times;</span>
+            <h2 class="modal-title"><i class="fas fa-file-import"></i> 导入系统数据</h2>
+            <div class="form-group">
+                <label for="system-import-file">选择JSON备份文件</label>
+                <input type="file" id="system-import-file" accept=".json">
+            </div>
+            <div class="form-group">
+                <label>导入说明</label>
+                <div style="background: #f8f9fa; padding: 12px; border-radius: 8px; font-size: 0.85rem;">
+                    <p>1. 请选择之前导出的系统备份文件(.json格式)</p>
+                    <p>2. 导入将覆盖当前所有数据，请谨慎操作</p>
+                    <p>3. 建议导入前先备份当前数据</p>
+                </div>
+            </div>
+            <div class="action-buttons" style="margin-top: 15px;">
+                <button id="confirm-system-import" class="btn-success">
+                    <i class="fas fa-upload"></i> 确认导入
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="notification" id="notification">
+        操作成功！
+    </div>
+    
+    <!-- 移动端底部导航菜单 -->
+    <div class="mobile-nav">
+        <div class="mobile-nav-items">
+            <a href="#" class="mobile-nav-item active" data-target="exam">
+                <i class="fas fa-file-alt"></i>
+                <span>测评</span>
+            </a>
+            <a href="#" class="mobile-nav-item" data-target="result">
+                <i class="fas fa-chart-line"></i>
+                <span>分析</span>
+            </a>
+            <a href="#" class="mobile-nav-item" data-target="student-info" data-role="admin">
+                <i class="fas fa-user-graduate"></i>
+                <span>学生</span>
+            </a>
+            <a href="#" class="mobile-nav-item" data-target="question-bank" data-role="admin">
+                <i class="fas fa-database"></i>
+                <span>题库</span>
+            </a>
+            <a href="#" class="mobile-nav-item" data-target="admin" data-role="admin">
+                <i class="fas fa-cog"></i>
+                <span>系统</span>
+            </a>
+        </div>
+    </div>
+    
+    <script>
+        // 数据存储键名
+        const DATA_KEYS = {
+            STUDENTS: 'beike_students',
+            QUESTIONS: 'beike_questions',
+            EXAMS: 'beike_exams',
+            SETTINGS: 'beike_settings',
+            CURRENT_USER: 'beike_current_user',
+            LOGGED_IN: 'beike_logged_in'
+        };
+        
+        // 当前用户状态
+        let currentUser = null;
+        let isAdminLoggedIn = false;
+        
+        // 初始化数据
+        function initializeData() {
+            // 初始化学生数据
+            if (!localStorage.getItem(DATA_KEYS.STUDENTS)) {
+                const initialStudents = [
+                    {
+                        id: 1,
+                        name: '张明',
+                        phone: '13800138000',
+                        password: '123456',
+                        gender: 'male',
+                        grade: '8',
+                        school: '实验中学',
+                        exams: []
+                    },
+                    {
+                        id: 2,
+                        name: '李华',
+                        phone: '13900139000',
+                        password: '123456',
+                        gender: 'female',
+                        grade: '9',
+                        school: '第一中学',
+                        exams: []
+                    }
+                ];
+                localStorage.setItem(DATA_KEYS.STUDENTS, JSON.stringify(initialStudents));
+            }
+            
+            // 初始化题库数据
+            if (!localStorage.getItem(DATA_KEYS.QUESTIONS)) {
+                const initialQuestions = [
+                    {
+                        id: 'Q7001',
+                        grade: '7',
+                        type: '字音辨析',
+                        content: '下列词语中加点字注音完全正确的一项是',
+                        options: ["A. 选项1", "B. 选项2", "C. 选项3", "D. 选项4"],
+                        correctAnswer: 'B',
+                        difficulty: '简单',
+                        score: 4
+                    },
+                    {
+                        id: 'Q7002',
+                        grade: '7',
+                        type: '病句修改',
+                        content: '下列句子没有语病的一项是',
+                        options: ["A. 选项1", "B. 选项2", "C. 选项3", "D. 选项4"],
+                        correctAnswer: 'C',
+                        difficulty: '简单',
+                        score: 4
+                    },
+                    {
+                        id: 'Q8001',
+                        grade: '8',
+                        type: '古诗鉴赏',
+                        content: '对《春望》一诗理解不正确的一项是',
+                        options: ["A. 选项1", "B. 选项2", "C. 选项3", "D. 选项4"],
+                        correctAnswer: 'A',
+                        difficulty: '中等',
+                        score: 5
+                    },
+                    {
+                        id: 'Q8002',
+                        grade: '8',
+                        type: '文言文阅读',
+                        content: '解释下列句中加点词的意义',
+                        options: ["A. 选项1", "B. 选项2", "C. 选项3", "D. 选项4"],
+                        correctAnswer: 'D',
+                        difficulty: '中等',
+                        score: 5
+                    },
+                    {
+                        id: 'Q9001',
+                        grade: '9',
+                        type: '写作能力',
+                        content: '以"难忘的经历"为题，写一篇不少于600字的记叙文',
+                        options: ["A. 选项1", "B. 选项2", "C. 选项3", "D. 选项4"],
+                        correctAnswer: 'B',
+                        difficulty: '困难',
+                        score: 15
+                    }
+                ];
+                localStorage.setItem(DATA_KEYS.QUESTIONS, JSON.stringify(initialQuestions));
+            }
+            
+            // 初始化设置
+            if (!localStorage.getItem(DATA_KEYS.SETTINGS)) {
+                const initialSettings = {
+                    adminUser: 'admin',
+                    adminPassword: 'Hh#751130', // 管理员万能密码
+                    systemName: '贝壳语文2025智能测评系统',
+                    maxStudents: 500
+                };
+                localStorage.setItem(DATA_KEYS.SETTINGS, JSON.stringify(initialSettings));
+            }
+            
+            // 初始化登录状态
+            if (!localStorage.getItem(DATA_KEYS.CURRENT_USER)) {
+                localStorage.setItem(DATA_KEYS.CURRENT_USER, JSON.stringify(null));
+            }
+            
+            if (!localStorage.getItem(DATA_KEYS.LOGGED_IN)) {
+                localStorage.setItem(DATA_KEYS.LOGGED_IN, JSON.stringify(false));
+            }
+        }
+        
+        // 获取数据
+        function getData(key) {
+            return JSON.parse(localStorage.getItem(key)) || [];
+        }
+        
+        // 保存数据
+        function saveData(key, data) {
+            localStorage.setItem(key, JSON.stringify(data));
+        }
+        
+        // 添加学生
+        function addStudent(student) {
+            const students = getData(DATA_KEYS.STUDENTS);
+            // 检查手机号是否已存在
+            if (students.some(s => s.phone === student.phone)) {
+                return { success: false, message: '该联系电话已注册' };
+            }
+            
+            // 生成新ID
+            const newId = students.length > 0 ? Math.max(...students.map(s => s.id)) + 1 : 1;
+            student.id = newId;
+            student.exams = [];
+            students.push(student);
+            saveData(DATA_KEYS.STUDENTS, students);
+            return { success: true, student };
+        }
+        
+        // 获取年级文本
+        function getGradeText(grade) {
+            const grades = {
+                '7': '七年级',
+                '8': '八年级',
+                '9': '九年级'
+            };
+            return grades[grade] || grade;
+        }
+        
+        // 获取性别文本
+        function getGenderText(gender) {
+            return gender === 'male' ? '男' : gender === 'female' ? '女' : '未知';
+        }
+        
+        // 显示通知
+        function showNotification(message, type) {
+            const notification = document.getElementById('notification');
+            notification.textContent = message;
+            notification.className = 'notification ' + type;
+            notification.classList.add('show');
+            
+            setTimeout(() => {
+                notification.classList.remove('show');
+            }, 3000);
+        }
+        
+        // 模态框控制
+        const modals = document.querySelectorAll('.modal');
+        const closeButtons = document.querySelectorAll('.close-modal');
+        
+        // 关闭模态框
+        function closeModals() {
+            modals.forEach(modal => {
+                modal.style.display = 'none';
+            });
+        }
+        
+        // 点击关闭按钮
+        closeButtons.forEach(button => {
+            button.addEventListener('click', closeModals);
+        });
+        
+        // 点击模态框外部关闭
+        window.addEventListener('click', (e) => {
+            modals.forEach(modal => {
+                if (e.target === modal) {
+                    modal.style.display = 'none';
+                }
+            });
+        });
+        
+        // Tab切换功能
+        function switchTab(tabElement) {
+            // 检查角色权限
+            const roleRequired = tabElement.getAttribute('data-role');
+            if (roleRequired === 'admin' && !isAdminLoggedIn) {
+                showNotification('请以管理员身份登录', 'error');
+                document.getElementById('login-modal').style.display = 'flex';
+                return;
+            }
+            
+            // 移除所有active类
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.mobile-nav-item').forEach(item => item.classList.remove('active'));
+            
+            // 添加active类到当前tab
+            tabElement.classList.add('active');
+            const target = tabElement.getAttribute('data-target');
+            document.getElementById(target).classList.add('active');
+            
+            // 更新移动端导航菜单
+            const mobileNavItem = document.querySelector(`.mobile-nav-item[data-target="${target}"]`);
+            if (mobileNavItem) {
+                mobileNavItem.classList.add('active');
+            }
+            
+            // 加载特定标签页的数据
+            if (target === 'student-info') {
+                loadStudents();
+            } else if (target === 'question-bank') {
+                if (isAdminLoggedIn) {
+                    loadQuestions();
+                }
+            } else if (target === 'admin') {
+                if (isAdminLoggedIn) {
+                    document.getElementById('admin-content').style.display = 'block';
+                    loadSystemStats();
+                    loadSettings();
+                }
+            } else if (target === 'exam') {
+                document.getElementById('full-exam').classList.add('active-mode');
+                document.getElementById('wrong-questions').classList.remove('active-mode');
+                generateQuestions();
+            } else if (target === 'result') {
+                // 确保结果已生成
+                if (currentUser && currentUser.exams.length > 0) {
+                    const latestExam = currentUser.exams[currentUser.exams.length - 1];
+                    generateResult(latestExam.score, latestExam.wrongQuestions);
+                }
+            }
+            
+            // 移动端点击后自动滚动到顶部
+            window.scrollTo(0, 0);
+        }
+        
+        // 更新登录状态显示
+        function updateLoginStatus() {
+            const loginBar = document.getElementById('login-bar');
+            currentUser = JSON.parse(localStorage.getItem(DATA_KEYS.CURRENT_USER));
+            isAdminLoggedIn = JSON.parse(localStorage.getItem(DATA_KEYS.LOGGED_IN)) === 'admin';
+            
+            if (currentUser || isAdminLoggedIn) {
+                const user = currentUser || { name: '管理员' };
+                loginBar.innerHTML = `
+                    <div class="user-info">
+                        <i class="fas ${isAdminLoggedIn ? 'fa-user-shield' : 'fa-user'}"></i>
+                        <span>${isAdminLoggedIn ? '管理员' : user.name}已登录</span>
+                    </div>
+                    <button class="login-btn" id="logout-btn">
+                        <i class="fas fa-sign-out-alt"></i> 退出
+                    </button>
+                `;
+                
+                document.getElementById('logout-btn').addEventListener('click', logout);
+            } else {
+                loginBar.innerHTML = `
+                    <button class="login-btn" id="login-btn">
+                        <i class="fas fa-sign-in-alt"></i> 登录
+                    </button>
+                `;
+                
+                document.getElementById('login-btn').addEventListener('click', () => {
+                    document.getElementById('login-modal').style.display = 'flex';
+                });
+            }
+            
+            // 更新标签页可见性
+            updateTabVisibility();
+        }
+        
+        // 更新标签页可见性
+        function updateTabVisibility() {
+            const adminTabs = document.querySelectorAll('.tab[data-role="admin"], .mobile-nav-item[data-role="admin"]');
+            
+            if (isAdminLoggedIn) {
+                adminTabs.forEach(tab => tab.style.display = 'flex');
+            } else {
+                adminTabs.forEach(tab => tab.style.display = 'none');
+                // 确保学生标签页可见
+                document.querySelector('[data-target="exam"]').style.display = 'flex';
+                document.querySelector('[data-target="result"]').style.display = 'flex';
+                document.querySelector('.mobile-nav-item[data-target="exam"]').style.display = 'flex';
+                document.querySelector('.mobile-nav-item[data-target="result"]').style.display = 'flex';
+            }
+        }
+        
+        // 学生登录
+        function studentLogin() {
+            const phone = document.getElementById('student-phone').value.trim();
+            const password = document.getElementById('student-password').value.trim();
+            
+            const students = getData(DATA_KEYS.STUDENTS);
+            const student = students.find(s => s.phone === phone && s.password === password);
+            
+            if (student) {
+                localStorage.setItem(DATA_KEYS.CURRENT_USER, JSON.stringify(student));
+                localStorage.setItem(DATA_KEYS.LOGGED_IN, JSON.stringify('student'));
+                updateLoginStatus();
+                closeModals();
+                showNotification(`欢迎回来，${student.name}同学！`, 'success');
+                // 切换到测评页面
+                document.querySelector('.tab[data-target="exam"]').click();
+                generateQuestions();
+            } else {
+                showNotification('手机号或密码错误', 'error');
+            }
+        }
+        
+        // 管理员登录
+        function adminLogin() {
+            const username = document.getElementById('admin-username').value.trim();
+            const password = document.getElementById('admin-password').value.trim();
+            
+            const settings = getData(DATA_KEYS.SETTINGS);
+            
+            // 检查 settings 是否存在
+            if (!settings || !settings.adminUser || !settings.adminPassword) {
+                showNotification('系统配置错误，请联系开发者', 'error');
+                return;
+            }
+            
+            // 比对用户名和密码（严格区分大小写）
+            if (username === settings.adminUser && password === settings.adminPassword) {
+                localStorage.setItem(DATA_KEYS.LOGGED_IN, JSON.stringify('admin'));
+                localStorage.setItem(DATA_KEYS.CURRENT_USER, JSON.stringify(null));
+                isAdminLoggedIn = true;
+                updateLoginStatus();
+                closeModals();
+                showNotification('管理员登录成功', 'success');
+                // 显示管理员内容
+                document.getElementById('admin-content').style.display = 'block';
+            } else {
+                showNotification('账号或密码错误', 'error');
+            }
+        }
+        
+        // 学生注册
+        function studentRegister() {
+            const name = document.getElementById('register-name').value.trim();
+            const phone = document.getElementById('register-phone').value.trim();
+            const password = document.getElementById('register-password').value.trim();
+            const grade = document.getElementById('register-grade').value;
+            const gender = document.getElementById('register-gender').value;
+            const school = document.getElementById('register-school').value.trim();
+            
+            // 简单验证
+            if (!name || !phone || !password || !grade || !gender) {
+                showNotification('请填写所有必填项', 'error');
+                return;
+            }
+            
+            if (password.length < 6) {
+                showNotification('密码长度至少为6位', 'error');
+                return;
+            }
+            
+            // 验证手机号格式
+            const phoneRegex = /^1[3-9]\d{9}$/;
+            if (!phoneRegex.test(phone)) {
+                showNotification('请输入有效的手机号码', 'error');
+                return;
+            }
+            
+            const student = {
+                name,
+                phone,
+                password,
+                grade,
+                gender,
+                school,
+                exams: []
+            };
+            
+            const result = addStudent(student);
+            if (result.success) {
+                localStorage.setItem(DATA_KEYS.CURRENT_USER, JSON.stringify(result.student));
+                localStorage.setItem(DATA_KEYS.LOGGED_IN, JSON.stringify('student'));
+                updateLoginStatus();
+                closeModals();
+                showNotification(`注册成功，欢迎${name}同学！`, 'success');
+                // 切换到测评页面
+                document.querySelector('.tab[data-target="exam"]').click();
+                generateQuestions();
+            } else {
+                showNotification(result.message, 'error');
+            }
+        }
+        
+        // 退出登录
+        function logout() {
+            localStorage.setItem(DATA_KEYS.CURRENT_USER, JSON.stringify(null));
+            localStorage.setItem(DATA_KEYS.LOGGED_IN, JSON.stringify(false));
+            currentUser = null;
+            isAdminLoggedIn = false;
+            updateLoginStatus();
+            showNotification('已退出登录', 'success');
+        }
+        
+        // 加载学生列表（管理员）
+        function loadStudents() {
+            const students = getData(DATA_KEYS.STUDENTS);
+            const studentList = document.getElementById('student-list');
+            studentList.innerHTML = '';
+            
+            if (students.length === 0) {
+                studentList.innerHTML = '<tr><td colspan="7" style="text-align: center; padding: 20px;">暂无学生数据</td></tr>';
+                return;
+            }
+            
+            students.forEach(student => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${student.name}</td>
+                    <td>${student.phone}</td>
+                    <td>${getGenderText(student.gender)}</td>
+                    <td>${getGradeText(student.grade)}</td>
+                    <td>${student.school || '-'}</td>
+                    <td>${student.exams.length}</td>
+                    <td>
+                        <button class="btn-secondary" onclick="viewStudentExams(${student.id})" style="padding: 6px 10px; font-size: 0.8rem;">
+                            <i class="fas fa-eye"></i> 查看
+                        </button>
+                    </td>
+                `;
+                studentList.appendChild(row);
+            });
+        }
+        
+        // 查看学生测评记录
+        function viewStudentExams(studentId) {
+            const students = getData(DATA_KEYS.STUDENTS);
+            const student = students.find(s => s.id === studentId);
+            
+            if (student && student.exams.length > 0) {
+                let content = `<h3 style="font-size:1.2rem;">${student.name}同学的测评记录</h3>`;
+                content += '<table style="width:100%;margin-top:15px;font-size:0.9rem;"><tr><th>日期</th><th>分数</th><th>错题数</th></tr>';
+                
+                student.exams.forEach(exam => {
+                    content += `<tr>
+                        <td>${new Date(exam.date).toLocaleDateString()}</td>
+                        <td>${exam.score}/100</td>
+                        <td>${exam.wrongQuestions.length}</td>
+                    </tr>`;
+                });
+                
+                content += '</table>';
+                
+                document.getElementById('report-content').innerHTML = content;
+                document.getElementById('report-modal').style.display = 'flex';
+            } else {
+                showNotification('该学生暂无测评记录', 'info');
+            }
+        }
+        
+        // 加载题库
+        function loadQuestions() {
+            let questions = getData(DATA_KEYS.QUESTIONS);
+            const questionTable = document.getElementById('question-table');
+            questionTable.innerHTML = '';
+            
+            if (questions.length === 0) {
+                questionTable.innerHTML = '<tr><td colspan="8" style="text-align: center; padding: 20px;">题库为空</td></tr>';
+                return;
+            }
+            
+            // 获取筛选条件
+            const filterGrade = document.getElementById('filter-grade').value;
+            const filterType = document.getElementById('filter-type').value;
+            const filterDifficulty = document.getElementById('filter-difficulty').value;
+            
+            // 应用筛选
+            if (filterGrade) {
+                questions = questions.filter(q => q.grade === filterGrade);
+            }
+            if (filterType) {
+                questions = questions.filter(q => q.type === filterType);
+            }
+            if (filterDifficulty) {
+                questions = questions.filter(q => q.difficulty === filterDifficulty);
+            }
+            
+            questions.forEach(question => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${question.id}</td>
+                    <td>${getGradeText(question.grade)}</td>
+                    <td>${question.type}</td>
+                    <td style="max-width:150px;white-space:normal;">${question.content}</td>
+                    <td>${question.difficulty}</td>
+                    <td>${question.score}</td>
+                    <td>${question.correctAnswer}</td>
+                    <td>
+                        <button class="btn-secondary edit-btn" data-id="${question.id}" style="padding: 6px 10px; font-size: 0.8rem; margin-right: 5px;">
+                            <i class="fas fa-edit"></i> 编辑
+                        </button>
+                        <button class="btn-danger delete-btn" data-id="${question.id}" style="padding: 6px 10px; font-size: 0.8rem;">
+                            <i class="fas fa-trash"></i> 删除
+                        </button>
+                    </td>
+                `;
+                questionTable.appendChild(row);
+            });
+            
+            // 添加删除事件
+            document.querySelectorAll('.delete-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const questionId = this.getAttribute('data-id');
+                    if (confirm('确定要删除该题目吗？')) {
+                        deleteQuestion(questionId);
+                        loadQuestions();
+                        showNotification('题目已删除', 'success');
+                    }
+                });
+            });
+            
+            // 添加编辑事件
+            document.querySelectorAll('.edit-btn').forEach(button => {
+                button.addEventListener('click', function() {
+                    const questionId = this.getAttribute('data-id');
+                    editQuestion(questionId);
+                });
+            });
+        }
+        
+        // 编辑题目
+        function editQuestion(questionId) {
+            const questions = getData(DATA_KEYS.QUESTIONS);
+            const question = questions.find(q => q.id === questionId);
+            
+            if (!question) {
+                showNotification('题目不存在', 'error');
+                return;
+            }
+            
+            // 填充表单
+            document.getElementById('edit-question-id').value = question.id;
+            document.getElementById('question-grade').value = question.grade;
+            document.getElementById('question-type').value = question.type;
+            document.getElementById('question-content').value = question.content;
+            document.getElementById('correct-answer').value = question.correctAnswer;
+            document.getElementById('question-difficulty').value = question.difficulty;
+            document.getElementById('question-score').value = question.score;
+            
+            // 填充选项
+            if (question.options && question.options.length > 0) {
+                document.querySelectorAll('.option-input').forEach((input, index) => {
+                    if (index < question.options.length) {
+                        input.value = question.options[index].replace(/^[A-D]\.\s*/, '');
+                    } else {
+                        input.value = '';
+                    }
+                });
+            }
+            
+            // 填充文章内容（如果有）
+            if (question.passage) {
+                document.getElementById('question-passage').value = question.passage;
+                document.getElementById('passage-group').style.display = 'block';
+            } else {
+                document.getElementById('question-passage').value = '';
+                document.getElementById('passage-group').style.display = 'none';
+            }
+            
+            // 显示模态框
+            document.getElementById('question-modal').style.display = 'flex';
+        }
+        
+        // 删除题目
+        function deleteQuestion(questionId) {
+            const questions = getData(DATA_KEYS.QUESTIONS);
+            const filteredQuestions = questions.filter(q => q.id !== questionId);
+            saveData(DATA_KEYS.QUESTIONS, filteredQuestions);
+            return filteredQuestions;
+        }
+        
+        // 添加或更新题目
+        function saveOrUpdateQuestion(question) {
+            const questions = getData(DATA_KEYS.QUESTIONS);
+            const existingIndex = questions.findIndex(q => q.id === question.id);
+            
+            if (existingIndex !== -1) {
+                // 更新现有题目
+                questions[existingIndex] = question;
+            } else {
+                // 添加新题目
+                // 生成新ID
+                const lastId = questions.length > 0 ? parseInt(questions[questions.length-1].id.substring(1)) : 1000;
+                question.id = `Q${question.grade}${(lastId + 1).toString().padStart(3, '0')}`;
+                questions.push(question);
+            }
+            
+            saveData(DATA_KEYS.QUESTIONS, questions);
+            return question;
+        }
+        
+        // 生成测评题目
+        function generateQuestions() {
+            const container = document.getElementById('question-container');
+            container.innerHTML = '';
+            
+            if (!currentUser) {
+                container.innerHTML = '<p style="text-align: center; padding: 20px;">请先登录学生账号</p>';
+                return;
+            }
+            
+            const grade = currentUser.grade;
+            const questions = getData(DATA_KEYS.QUESTIONS);
+            const gradeQuestions = questions.filter(q => q.grade === grade);
+            
+            if (gradeQuestions.length === 0) {
+                container.innerHTML = `<p style="text-align: center; padding: 20px;">题库中${getGradeText(grade)}的题目不足，请联系管理员</p>`;
+                return;
+            }
+            
+            // 随机选择20题
+            const selectedQuestions = [];
+            const shuffled = [...gradeQuestions].sort(() => 0.5 - Math.random());
+            const count = Math.min(20, shuffled.length);
+            selectedQuestions.push(...shuffled.slice(0, count));
+            
+            // 显示题目
+            selectedQuestions.forEach((q, index) => {
+                const question = document.createElement('div');
+                question.className = 'question-item';
+                question.dataset.id = q.id;
+                question.dataset.correct = q.correctAnswer;
+                
+                // 如果是阅读理解题，显示文章内容
+                let passageHtml = '';
+                if (q.passage && ['古诗鉴赏', '文言文阅读', '实用文本', '文学文本'].includes(q.type)) {
+                    passageHtml = `<div class="passage-container">${q.passage}</div>`;
+                }
+                
+                let optionsHtml = '';
+                if (q.options && q.options.length > 0) {
+                    q.options.forEach((option, i) => {
+                        const optionLetter = String.fromCharCode(65 + i); // A, B, C, D
+                        optionsHtml += `<div class="option" data-value="${optionLetter}">${optionLetter}. ${option}</div>`;
+                    });
+                } else {
+                    // 如果没有选项，显示空白
+                    for (let i = 0; i < 4; i++) {
+                        const optionLetter = String.fromCharCode(65 + i);
+                        optionsHtml += `<div class="option" data-value="${optionLetter}">${optionLetter}. 选项内容</div>`;
+                    }
+                }
+                
+                question.innerHTML = `
+                    ${passageHtml}
+                    <div class="question-text">
+                        ${index + 1}. 【${q.type}】${q.content}
+                    </div>
+                    <div class="options">
+                        ${optionsHtml}
+                    </div>
+                `;
+                
+                container.appendChild(question);
+            });
+            
+            // 添加选项选择功能
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // 移除同一问题中其他选项的selected类
+                    const questionItem = this.closest('.question-item');
+                    questionItem.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // 为当前选项添加selected类
+                    this.classList.add('selected');
+                });
+            });
+        }
+        
+        // 提交测评
+        document.getElementById('submit-exam').addEventListener('click', () => {
+            if (!currentUser) {
+                showNotification('请先登录学生账号', 'error');
+                return;
+            }
+            
+            const questions = document.querySelectorAll('.question-item');
+            let score = 0;
+            const wrongQuestions = [];
+            
+            // 检查是否所有题目都已作答
+            let allAnswered = true;
+            questions.forEach((question, index) => {
+                const selectedOption = question.querySelector('.option.selected');
+                if (!selectedOption) {
+                    showNotification(`第${index + 1}题未作答`, 'error');
+                    allAnswered = false;
+                }
+            });
+            
+            if (!allAnswered) return;
+            
+            questions.forEach((question, index) => {
+                const selectedOption = question.querySelector('.option.selected');
+                const selectedValue = selectedOption.getAttribute('data-value');
+                const questionId = question.dataset.id;
+                const correctAnswer = question.dataset.correct;
+                const allQuestions = getData(DATA_KEYS.QUESTIONS);
+                const qData = allQuestions.find(q => q.id === questionId);
+                
+                if (qData) {
+                    if (selectedValue === correctAnswer) {
+                        score += qData.score;
+                    } else {
+                        wrongQuestions.push({
+                            questionId: qData.id,
+                            content: qData.content,
+                            passage: qData.passage || '',
+                            selected: selectedValue,
+                            correct: correctAnswer,
+                            options: qData.options || []
+                        });
+                    }
+                }
+            });
+            
+            // 保存测评结果
+            const students = getData(DATA_KEYS.STUDENTS);
+            const studentIndex = students.findIndex(s => s.id === currentUser.id);
+            
+            if (studentIndex !== -1) {
+                students[studentIndex].exams.push({
+                    date: new Date().toISOString(),
+                    score: score,
+                    wrongQuestions: wrongQuestions
+                });
+                
+                saveData(DATA_KEYS.STUDENTS, students);
+                
+                // 更新当前用户数据
+                currentUser = students[studentIndex];
+                localStorage.setItem(DATA_KEYS.CURRENT_USER, JSON.stringify(currentUser));
+            }
+            
+            showNotification(`测评提交成功！得分：${score}/100`, 'success');
+            
+            // 切换到结果页面
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.content').forEach(c => c.classList.remove('active'));
+            document.querySelectorAll('.mobile-nav-item').forEach(item => item.classList.remove('active'));
+            
+            document.querySelector('[data-target="result"]').classList.add('active');
+            document.getElementById('result').classList.add('active');
+            document.querySelector('.mobile-nav-item[data-target="result"]').classList.add('active');
+            
+            // 生成测评结果
+            generateResult(score, wrongQuestions);
+        });
+        
+        // 生成测评结果
+        function generateResult(score, wrongQuestions) {
+            const resultCard = document.getElementById('result-card');
+            const skillAnalysis = document.getElementById('skill-analysis');
+            const recommendations = document.getElementById('recommendations');
+            const wrongContainer = document.getElementById('wrong-questions-container');
+            
+            // 更新结果卡片
+            resultCard.innerHTML = `
+                <h3 style="font-size:1.2rem;">${currentUser.name}同学测评结果分析</h3>
+                <p style="font-size:0.9rem;">${getGradeText(currentUser.grade)} | ${currentUser.school || '未填写学校'} | 测评日期：${new Date().toLocaleDateString()}</p>
+                <div class="score-circle">
+                    <div class="score-inner">
+                        <div class="score-value">${score}</div>
+                        <div class="score-label">总分 / 100</div>
+                    </div>
+                </div>
+                <p style="font-size:0.9rem;">本次测评共20题，答题正确率${(score/100*100).toFixed(0)}%，总体表现${score >= 80 ? '优秀' : score >= 60 ? '良好' : '有待提高'}！</p>
+            `;
+            
+            // 能力维度分析
+            const baseScore = Math.floor(score * 0.5);
+            const readingScore = Math.floor(score * 0.35);
+            const writingScore = Math.floor(score * 0.15);
+            
+            skillAnalysis.innerHTML = `
+                <div class="skill-card">
+                    <div class="skill-title"><i class="fas fa-font"></i> 基础知识</div>
+                    <div>得分：${baseScore}/50</div>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: ${(baseScore/50)*100}%"></div>
+                    </div>
+                    <p style="font-size:0.9rem;">字音、字形、成语运用等方面表现${baseScore >= 40 ? '优秀' : '良好'}，病句辨析能力有待提高。</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-title"><i class="fas fa-book-reader"></i> 阅读理解</div>
+                    <div>得分：${readingScore}/35</div>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: ${(readingScore/35)*100}%"></div>
+                    </div>
+                    <p style="font-size:0.9rem;">古诗鉴赏能力较强，文言文理解准确，实用文本分析能力需加强。</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-title"><i class="fas fa-pen-fancy"></i> 写作能力</div>
+                    <div>得分：${writingScore}/15</div>
+                    <div class="progress-bar">
+                        <div class="progress" style="width: ${(writingScore/15)*100}%"></div>
+                    </div>
+                    <p style="font-size:0.9rem;">立意新颖，语言表达流畅，但在材料组织和结构安排上需要提升。</p>
+                </div>
+            `;
+            
+            // 个性化学习建议
+            recommendations.innerHTML = `
+                <h3><i class="fas fa-lightbulb"></i> 个性化学习建议</h3>
+                <ul>
+                    <li><strong>基础知识巩固：</strong>每周完成一套病句辨析专项练习，重点训练句子成分分析能力</li>
+                    <li><strong>文言文提升：</strong>每天阅读一篇课外文言短文，积累常见实词和虚词用法</li>
+                    <li><strong>阅读强化：</strong>每周精析两篇实用类文本，学习信息提取与整合的方法</li>
+                    <li><strong>写作训练：</strong>每两周完成一篇记叙文写作，重点训练叙事结构与细节描写</li>
+                    <li><strong>拓展学习：</strong>每月阅读一本文学经典，撰写500字读书笔记提升文学素养</li>
+                </ul>
+            `;
+            
+            // 显示错题
+            wrongContainer.innerHTML = '';
+            if (wrongQuestions.length > 0) {
+                wrongQuestions.forEach((q, index) => {
+                    const wrongItem = document.createElement('div');
+                    wrongItem.className = 'wrong-question';
+                    wrongItem.style.marginBottom = '15px';
+                    
+                    // 显示文章内容（如果有）
+                    let passageHtml = '';
+                    if (q.passage) {
+                        passageHtml = `<div class="passage-container">${q.passage}</div>`;
+                    }
+                    
+                    let optionsHtml = '';
+                    if (q.options && q.options.length > 0) {
+                        optionsHtml = '<div style="margin-top: 8px;">';
+                        q.options.forEach((option, i) => {
+                            const optionLetter = String.fromCharCode(65 + i);
+                            let optionClass = '';
+                            if (optionLetter === q.correct) {
+                                optionClass = 'correct';
+                            } else if (optionLetter === q.selected) {
+                                optionClass = 'incorrect';
+                            }
+                            optionsHtml += `<div class="option ${optionClass}" style="margin-bottom:5px;">${optionLetter}. ${option}</div>`;
+                        });
+                        optionsHtml += '</div>';
+                    }
+                    
+                    wrongItem.innerHTML = `
+                        ${passageHtml}
+                        <p style="font-weight:500;"><strong>第${index + 1}题：</strong>${q.content}</p>
+                        <p style="margin:8px 0;"><span style="color: var(--accent);">你的答案：${q.selected}</span> | 
+                        <span style="color: var(--success);">正确答案：${q.correct}</span></p>
+                        ${optionsHtml}
+                    `;
+                    wrongContainer.appendChild(wrongItem);
+                });
+            } else {
+                wrongContainer.innerHTML = '<p style="text-align: center; padding: 15px;">恭喜你，本次测评没有错题！</p>';
+            }
+        }
+        
+        // 加载系统设置
+        function loadSettings() {
+            const settings = getData(DATA_KEYS.SETTINGS);
+            document.getElementById('admin-user').value = settings.adminUser || 'admin';
+            document.getElementById('admin-settings-password').value = settings.adminPassword || 'Hh#751130';
+            document.getElementById('system-name').value = settings.systemName || '贝壳语文2025智能测评系统';
+            document.getElementById('max-students').value = settings.maxStudents || 500;
+        }
+        
+        // 保存系统设置
+        function saveSettings() {
+            const settings = {
+                adminUser: 'admin',
+                adminPassword: document.getElementById('admin-settings-password').value,
+                systemName: document.getElementById('system-name').value,
+                maxStudents: parseInt(document.getElementById('max-students').value)
+            };
+            saveData(DATA_KEYS.SETTINGS, settings);
+            showNotification('系统设置已保存', 'success');
+        }
+        
+        // 加载系统统计
+        function loadSystemStats() {
+            const students = getData(DATA_KEYS.STUDENTS);
+            const questions = getData(DATA_KEYS.QUESTIONS);
+            
+            const statsContainer = document.getElementById('system-stats');
+            statsContainer.innerHTML = `
+                <div class="skill-card">
+                    <div class="skill-title"><i class="fas fa-users"></i> 学生统计</div>
+                    <div style="font-size: 1.8rem; text-align: center; padding: 15px 0;">${students.length}</div>
+                    <p style="text-align:center;">已注册学生总数</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-title"><i class="fas fa-question-circle"></i> 题库统计</div>
+                    <div style="font-size: 1.8rem; text-align: center; padding: 15px 0;">${questions.length}</div>
+                    <p style="text-align:center;">题目总数</p>
+                </div>
+                
+                <div class="skill-card">
+                    <div class="skill-title"><i class="fas fa-clipboard-list"></i> 测评统计</div>
+                    <div style="font-size: 1.8rem; text-align: center; padding: 15px 0;">${students.reduce((acc, s) => acc + s.exams.length, 0)}</div>
+                    <p style="text-align:center;">已完成测评次数</p>
+                </div>
+            `;
+        }
+        
+        // 备份数据
+        document.getElementById('backup-data').addEventListener('click', () => {
+            const backupData = {
+                students: getData(DATA_KEYS.STUDENTS),
+                questions: getData(DATA_KEYS.QUESTIONS),
+                settings: getData(DATA_KEYS.SETTINGS)
+            };
+            
+            const dataStr = JSON.stringify(backupData, null, 2);
+            const dataBlob = new Blob([dataStr], {type: 'application/json'});
+            
+            const downloadLink = document.createElement('a');
+            downloadLink.href = URL.createObjectURL(dataBlob);
+            downloadLink.download = `贝壳语文系统备份_${new Date().toISOString().slice(0, 10)}.json`;
+            downloadLink.click();
+            
+            showNotification('系统数据备份成功', 'success');
+        });
+        
+        // 导入系统数据
+        document.getElementById('import-data').addEventListener('click', () => {
+            document.getElementById('system-import-modal').style.display = 'flex';
+        });
+        
+        // 确认导入系统数据
+        document.getElementById('confirm-system-import').addEventListener('click', () => {
+            const fileInput = document.getElementById('system-import-file');
+            const file = fileInput.files[0];
+            
+            if (!file) {
+                showNotification('请选择要导入的文件', 'error');
+                return;
+            }
+            
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const data = JSON.parse(e.target.result);
+                    
+                    if (!data.students || !data.questions || !data.settings) {
+                        showNotification('文件格式不正确', 'error');
+                        return;
+                    }
+                    
+                    if (confirm('确定要导入数据吗？这将覆盖当前所有数据！')) {
+                        saveData(DATA_KEYS.STUDENTS, data.students);
+                        saveData(DATA_KEYS.QUESTIONS, data.questions);
+                        saveData(DATA_KEYS.SETTINGS, data.settings);
+                        
+                        showNotification('系统数据导入成功', 'success');
+                        document.getElementById('system-import-modal').style.display = 'none';
+                        
+                        // 重新加载数据
+                        loadStudents();
+                        loadQuestions();
+                        loadSystemStats();
+                        updateLoginStatus();
+                    }
+                } catch (error) {
+                    showNotification('文件解析失败: ' + error.message, 'error');
+                }
+            };
+            reader.readAsText(file);
+        });
+        
+        // 重置系统
+        document.getElementById('reset-system').addEventListener('click', () => {
+            if (confirm('确定要重置系统吗？此操作不可恢复！')) {
+                localStorage.clear();
+                initializeData();
+                showNotification('系统重置成功，所有数据已清除', 'success');
+                loadStudents();
+                loadQuestions();
+                loadSystemStats();
+                updateLoginStatus();
+            }
+        });
+        
+        // 保存题目
+        document.getElementById('save-question').addEventListener('click', () => {
+            const content = document.getElementById('question-content').value;
+            if (!content) {
+                showNotification('请输入题目内容', 'error');
+                return;
+            }
+            
+            const correctAnswer = document.getElementById('correct-answer').value;
+            if (!correctAnswer) {
+                showNotification('请输入正确答案', 'error');
+                return;
+            }
+            
+            // 收集选项
+            const options = [];
+            document.querySelectorAll('.option-input').forEach(input => {
+                if (input.value.trim() !== '') {
+                    options.push(`${input.getAttribute('data-option')}. ${input.value.trim()}`);
+                }
+            });
+            
+            const question = {
+                grade: document.getElementById('question-grade').value,
+                type: document.getElementById('question-type').value,
+                content: content,
+                options: options,
+                correctAnswer: correctAnswer,
+                difficulty: document.getElementById('question-difficulty').value,
+                score: parseInt(document.getElementById('question-score').value)
+            };
+            
+            // 如果是阅读理解题，添加文章内容
+            const passageType = ['古诗鉴赏', '文言文阅读', '实用文本', '文学文本'];
+            if (passageType.includes(question.type)) {
+                question.passage = document.getElementById('question-passage').value;
+            }
+            
+            // 检查是新增还是编辑
+            const questionId = document.getElementById('edit-question-id').value;
+            if (questionId) {
+                question.id = questionId;
+            }
+            
+            saveOrUpdateQuestion(question);
+            showNotification(questionId ? '题目更新成功' : '题目添加成功', 'success');
+            document.getElementById('question-modal').style.display = 'none';
+            document.getElementById('question-content').value = '';
+            document.getElementById('correct-answer').value = '';
+            document.getElementById('edit-question-id').value = '';
+            
+            // 重置选项输入
+            document.querySelectorAll('.option-input').forEach(input => {
+                input.value = '';
+            });
+            
+            // 重新加载题库
+            loadQuestions();
+        });
+        
+        // 打开添加题目模态框
+        document.getElementById('add-question').addEventListener('click', () => {
+            if (!isAdminLoggedIn) {
+                showNotification('请先登录管理员账号', 'error');
+                return;
+            }
+            // 清空表单
+            document.getElementById('question-content').value = '';
+            document.getElementById('correct-answer').value = '';
+            document.getElementById('edit-question-id').value = '';
+            document.querySelectorAll('.option-input').forEach(input => {
+                input.value = '';
+            });
+            document.getElementById('question-passage').value = '';
+            document.getElementById('passage-group').style.display = 'none';
+            
+            document.getElementById('question-modal').style.display = 'flex';
+        });
+        
+        // Excel导入题目
+        document.getElementById('import-questions').addEventListener('click', () => {
+            if (!isAdminLoggedIn) {
+                showNotification('请先登录管理员账号', 'error');
+                return;
+            }
+            document.getElementById('import-modal').style.display = 'flex';
+        });
+        
+        // 下载报告
+        document.getElementById('download-report').addEventListener('click', () => {
+            document.getElementById('report-modal').style.display = 'flex';
+        });
+        
+        // 生成学习计划
+        document.getElementById('generate-plan').addEventListener('click', () => {
+            if (!currentUser || !currentUser.exams || currentUser.exams.length === 0) {
+                showNotification('请先完成测评', 'error');
+                return;
+            }
+            
+            const latestExam = currentUser.exams[currentUser.exams.length - 1];
+            const score = latestExam.score;
+            const wrongCount = latestExam.wrongQuestions.length;
+            
+            let planContent = `
+                <h3>${currentUser.name}同学个性化学习计划</h3>
+                <p>年级：${getGradeText(currentUser.grade)} | 学校：${currentUser.school || '未填写'}</p>
+                <p>最近测评得分：${score}/100 | 错题数：${wrongCount}</p>
+                
+                <h3>学习目标</h3>
+                <p>根据测评结果，建议在以下方面重点提升：</p>
+                <ul>
+                    <li>${score < 60 ? '基础知识的系统复习' : score < 80 ? '中等难度题目的准确率提升' : '高难度题目的突破'}</li>
+                    <li>${wrongCount > 10 ? '错题类型的专项训练' : wrongCount > 5 ? '易错知识点的巩固' : '知识点的查漏补缺'}</li>
+                    <li>每周至少${score < 60 ? '5' : score < 80 ? '3' : '2'}次专项练习</li>
+                </ul>
+                
+                <h3>具体计划</h3>
+                <p><strong>第一周：</strong>基础知识巩固</p>
+                <ul>
+                    <li>完成3套字音字形专项练习</li>
+                    <li>背诵20个易错成语</li>
+                    <li>分析10个典型病句</li>
+                </ul>
+                
+                <p><strong>第二周：</strong>阅读理解提升</p>
+                <ul>
+                    <li>精读2篇文言文，标注重点字词</li>
+                    <li>完成3篇现代文阅读训练</li>
+                    <li>学习答题技巧和模板</li>
+                </ul>
+                
+                <p><strong>第三周：</strong>写作能力训练</p>
+                <ul>
+                    <li>完成1篇记叙文写作</li>
+                    <li>阅读2篇优秀范文并分析结构</li>
+                    <li>积累10个好词好句</li>
+                </ul>
+                
+                <h3>预期效果</h3>
+                <p>通过3周的系统训练，预计能够：</p>
+                <ul>
+                    <li>基础知识准确率提升${score < 60 ? '30%' : score < 80 ? '15%' : '10%'}</li>
+                    <li>阅读理解得分率提高${score < 60 ? '25%' : score < 80 ? '20%' : '10%'}</li>
+                    <li>写作能力有明显进步</li>
+                </ul>
+            `;
+            
+            document.getElementById('plan-content').innerHTML = planContent;
+            document.getElementById('plan-modal').style.display = 'flex';
+        });
+        
+        // 错题重做
+        document.getElementById('redo-wrong').addEventListener('click', () => {
+            if (!currentUser || !currentUser.exams || currentUser.exams.length === 0) {
+                showNotification('请先完成测评', 'error');
+                return;
+            }
+            
+            const latestExam = currentUser.exams[currentUser.exams.length - 1];
+            if (latestExam.wrongQuestions.length === 0) {
+                showNotification('本次测评没有错题', 'info');
+                return;
+            }
+            
+            document.querySelector('.tab[data-target="exam"]').click();
+            document.getElementById('wrong-questions').classList.add('active-mode');
+            document.getElementById('full-exam').classList.remove('active-mode');
+            
+            // 生成错题重做
+            const container = document.getElementById('question-container');
+            container.innerHTML = '';
+            
+            latestExam.wrongQuestions.forEach((q, index) => {
+                const question = document.createElement('div');
+                question.className = 'question-item';
+                question.dataset.id = q.questionId;
+                question.dataset.correct = q.correct;
+                
+                // 显示文章内容（如果有）
+                let passageHtml = '';
+                if (q.passage) {
+                    passageHtml = `<div class="passage-container">${q.passage}</div>`;
+                }
+                
+                let optionsHtml = '';
+                if (q.options && q.options.length > 0) {
+                    q.options.forEach((option, i) => {
+                        const optionLetter = String.fromCharCode(65 + i);
+                        optionsHtml += `<div class="option" data-value="${optionLetter}">${optionLetter}. ${option}</div>`;
+                    });
+                }
+                
+                question.innerHTML = `
+                    ${passageHtml}
+                    <div class="question-text">
+                        ${index + 1}. ${q.content}
+                    </div>
+                    <div class="options">
+                        ${optionsHtml}
+                    </div>
+                `;
+                
+                container.appendChild(question);
+            });
+            
+            // 添加选项选择功能
+            document.querySelectorAll('.option').forEach(option => {
+                option.addEventListener('click', function() {
+                    // 移除同一问题中其他选项的selected类
+                    const questionItem = this.closest('.question-item');
+                    questionItem.querySelectorAll('.option').forEach(opt => {
+                        opt.classList.remove('selected');
+                    });
+                    
+                    // 为当前选项添加selected类
+                    this.classList.add('selected');
+                });
+            });
+            
+            showNotification('已加载错题重做模式', 'success');
+        });
+        
+        // 题目类型变化事件
+        document.getElementById('question-type').addEventListener('change', function() {
+            const passageGroup = document.getElementById('passage-group');
+            const passageTypes = ['古诗鉴赏', '文言文阅读', '实用文本', '文学文本'];
+            if (passageTypes.includes(this.value)) {
+                passageGroup.style.display = 'block';
+            } else {
+                passageGroup.style.display = 'none';
+            }
+        });
+        
+        // 初始化
+        window.addEventListener('DOMContentLoaded', () => {
+            // 初始化数据
+            initializeData();
+            
+            // 更新登录状态
+            updateLoginStatus();
+            
+            // 事件监听
+            document.getElementById('student-login').addEventListener('click', studentLogin);
+            document.getElementById('admin-login').addEventListener('click', adminLogin);
+            document.getElementById('register-submit').addEventListener('click', studentRegister);
+            document.getElementById('show-register').addEventListener('click', () => {
+                document.getElementById('student-login-form').style.display = 'none';
+                document.getElementById('register-form').style.display = 'block';
+            });
+            document.getElementById('show-login').addEventListener('click', () => {
+                document.getElementById('register-form').style.display = 'none';
+                document.getElementById('student-login-form').style.display = 'block';
+            });
+            
+            // 用户角色切换
+            document.querySelectorAll('.user-role-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    document.querySelectorAll('.user-role-tab').forEach(t => t.classList.remove('active'));
+                    this.classList.add('active');
+                    
+                    const role = this.getAttribute('data-role');
+                    if (role === 'student') {
+                        document.getElementById('student-login-form').style.display = 'block';
+                        document.getElementById('admin-login-form').style.display = 'none';
+                        document.getElementById('register-form').style.display = 'none';
+                    } else {
+                        document.getElementById('student-login-form').style.display = 'none';
+                        document.getElementById('admin-login-form').style.display = 'block';
+                        document.getElementById('register-form').style.display = 'none';
+                    }
+                });
+            });
+            
+            // 筛选功能
+            document.getElementById('filter-questions').addEventListener('click', () => {
+                const filterForm = document.getElementById('filter-form');
+                filterForm.style.display = filterForm.style.display === 'none' ? 'flex' : 'none';
+            });
+            
+            document.getElementById('apply-filter').addEventListener('click', () => {
+                loadQuestions();
+                showNotification('筛选条件已应用', 'success');
+            });
+            
+            document.getElementById('clear-filter').addEventListener('click', () => {
+                document.getElementById('filter-grade').value = '';
+                document.getElementById('filter-type').value = '';
+                document.getElementById('filter-difficulty').value = '';
+                loadQuestions();
+                showNotification('筛选条件已清除', 'success');
+            });
+            
+            // 生成测评题目
+            if (currentUser) {
+                generateQuestions();
+            }
+            
+            // 设置管理员万能密码
+            document.getElementById('admin-username').value = 'admin';
+            document.getElementById('admin-password').value = 'Hh#751130';
+            
+            // 移动端导航菜单点击事件
+            document.querySelectorAll('.mobile-nav-item').forEach(item => {
+                item.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const target = this.getAttribute('data-target');
+                    const tab = document.querySelector(`.tab[data-target="${target}"]`);
+                    if (tab) {
+                        switchTab(tab);
+                    }
+                });
+            });
+            
+            // 标签页点击事件
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    switchTab(this);
+                });
+            });
+        });
+    </script>
+</body>
+</html>
